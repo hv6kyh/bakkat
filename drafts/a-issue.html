@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바깥 — 시안 A · 잡지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf6;--ink:#141412;--mute:#6f6c64;--rule:#141412;--hair:#d9d5cb;--red:#c8361d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Pretendard Variable',Pretendard,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono','Pretendard Variable',Pretendard,sans-serif;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.serif{font-family:'Hahmlet',serif}
+.page{max-width:1240px;margin:0 auto;padding:0 28px}
+/* masthead */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:22px 0 14px;border-bottom:2px solid var(--rule)}
+.mast .logo{font-family:'Hahmlet';font-weight:800;font-size:30px;letter-spacing:.42em;text-align:center;padding-left:.42em}
+.mast .r{text-align:right}
+.strip{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;border-bottom:1px solid var(--rule)}
+.hero .copy{padding:56px 40px 48px 0;border-right:1px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.hero h1{font-family:'Hahmlet';font-weight:600;font-size:clamp(40px,5.6vw,76px);line-height:1.14;letter-spacing:-.025em;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .dek{font-family:'Hahmlet';font-weight:300;font-size:19px;line-height:1.75;max-width:30em;word-break:keep-all;color:#2b2a26}
+.form{display:flex;border:1px solid var(--ink);max-width:470px}
+.form input{flex:1;min-width:0;border:0;background:transparent;padding:16px;font:inherit;font-size:15px;color:var(--ink)}
+.form input:focus{outline:none;background:#fff}
+.form button{border:0;background:var(--ink);color:var(--paper);padding:0 22px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;min-height:52px}
+.form-note{margin-top:10px;color:var(--mute)}
+.hero figure{padding:28px 0 22px 32px;display:flex;flex-direction:column;gap:12px}
+.hero figure img{width:100%;display:block;filter:contrast(1.05)}
+.hero figcaption{display:flex;justify-content:space-between;gap:12px;color:var(--mute)}
+/* today */
+.today{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--rule)}
+.today aside{padding:36px 24px 36px 0;border-right:1px solid var(--hair);display:flex;flex-direction:column;gap:10px}
+.today aside .big{font-family:'Hahmlet';font-weight:800;font-size:64px;line-height:1}
+.today article{padding:36px 0 44px 40px}
+.today h2{font-family:'Hahmlet';font-weight:600;font-size:34px;line-height:1.35;letter-spacing:-.02em;margin:10px 0 26px;word-break:keep-all}
+.cols{columns:2;column-gap:40px;font-family:'Hahmlet';font-weight:400;font-size:16.5px;line-height:1.9;color:#24231f}
+.cols p{margin-bottom:14px;word-break:keep-all;break-inside:avoid-column}
+.cols p:first-child::first-letter{font-weight:800;font-size:3.6em;float:left;line-height:.9;margin:6px 10px 0 0}
+.cols .last{color:var(--red)}
+.src{margin-top:18px;color:var(--mute)}
+/* contents */
+.contents{display:grid;grid-template-columns:220px 1fr;border-bottom:2px solid var(--rule)}
+.contents h3{padding:30px 24px 30px 0;border-right:1px solid var(--hair)}
+.contents ol{list-style:none;padding:14px 0 18px 40px}
+.contents li{display:grid;grid-template-columns:44px 110px 1fr;gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--hair)}
+.contents li:last-child{border-bottom:0}
+.contents li .t{font-family:'Hahmlet';font-size:19px;word-break:keep-all}
+/* promise + footer */
+.promise{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+.promise div{padding:28px 28px 32px 0;font-family:'Hahmlet';font-size:16px;line-height:1.8;word-break:keep-all}
+.promise div+div{padding-left:28px;border-left:1px solid var(--hair)}
+.promise .mono{display:block;margin-bottom:10px;color:var(--mute)}
+.join{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:36px 0;border-bottom:1px solid var(--rule)}
+.join p{font-family:'Hahmlet';font-weight:600;font-size:26px;word-break:keep-all}
+footer{padding:18px 0 40px;color:var(--mute);display:flex;justify-content:space-between;gap:12px}
+@media (max-width:820px){
+  .page{padding:0 18px}
+  .mast{grid-template-columns:1fr;gap:6px}.mast .l,.mast .r{display:none}
+  .mast .logo{font-size:26px}
+  .strip span:nth-child(2){display:none}
+  .hero{grid-template-columns:1fr}
+  .hero .copy{border-right:0;padding:36px 0 32px;gap:32px}
+  .hero figure{padding:0 0 24px;order:-1;padding-top:20px;border-bottom:1px solid var(--rule)}
+  .hero .dek{font-size:17px}
+  .today,.contents{grid-template-columns:1fr}
+  .today aside{flex-direction:row;align-items:baseline;gap:14px;border-right:0;border-bottom:1px solid var(--hair);padding:22px 0 16px}
+  .today aside .big{font-size:40px}
+  .today article{padding:24px 0 32px}
+  .today h2{font-size:27px}
+  .cols{columns:1}
+  .contents h3{border-right:0;padding:24px 0 4px}
+  .contents ol{padding:6px 0 14px}
+  .contents li{grid-template-columns:30px 76px 1fr}
+  .contents li .t{font-size:16.5px}
+  .promise{grid-template-columns:1fr}
+  .promise div,.promise div+div{padding:22px 0;border-left:0;border-top:1px solid var(--hair)}
+  .promise div:first-child{border-top:0}
+  .join{flex-direction:column;align-items:stretch}
+  .join p{font-size:22px}
+  footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <span class="mono l">No. 001 — 2026. 12</span>
+    <div class="logo">바깥</div>
+    <span class="mono r">하루 한 편, 관심사 바깥의 교양</span>
+  </header>
+  <div class="strip mono"><span>매일 아침 7:30 발송</span><span>언어 · 철학 · 역사 · 문학 · 사회 · 미술 · 한국사</span><span>첫 독자 300명</span></div>
+
+  <section class="hero">
+    <div class="copy">
+      <div>
+        <h1>보던 것만 보면,<br>생각도 거기서<br><em>멈춥니다.</em></h1>
+      </div>
+      <p class="dek">알고리즘은 당신이 좋아할 것만 골라 보여줍니다. 바깥은 그 반대로 일합니다. 매일 아침 한 편, 당신이 스스로는 고르지 않았을 인문·교양을 보내드립니다.</p>
+      <div>
+        <form class="form" onsubmit="event.preventDefault();this.outerHTML='<p class=serif style=font-size:18px>신청해주셔서 고맙습니다. 첫 편은 이 주소로 갑니다.</p>'"><input type="email" placeholder="이메일 주소" required><button>첫 독자 신청</button></form>
+        <p class="mono form-note">광고 없음 · 언제든 해지</p>
+      </div>
+    </div>
+    <figure>
+      <img src="img/flammarion.jpg" alt="하늘의 끝에 머리를 내밀어 바깥을 들여다보는 사람을 그린 19세기 판화">
+      <figcaption class="mono"><span>플라마리옹 판화, 1888</span><span>하늘의 끝, 그 바깥</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="today">
+    <aside><span class="mono">오늘의 한 편</span><span class="big">01</span><span class="mono">월 · 언어학</span></aside>
+    <article>
+      <span class="mono" style="color:var(--mute)">약 3분</span>
+      <h2>왼쪽과 오른쪽이 없는 언어</h2>
+      <div class="cols">
+        <p>호주 퀸즐랜드의 원주민 마을 폼퓨로에서 쓰는 쿠크 타요레어에는 '왼쪽', '오른쪽'이라는 말이 없습니다. 대신 동서남북으로 말합니다. "컵을 조금 북쪽으로 옮겨줘"처럼 아주 작은 공간에서도 그렇습니다.</p>
+        <p>그래서 이 말을 쓰는 사람들은 실내에서도 늘 방위를 알고 있습니다. 인지과학자 레라 보로디츠키가 시간 순서대로 이어지는 그림 카드를 정렬하게 했더니, 이들은 어느 쪽을 보고 앉았든 카드를 동쪽에서 서쪽으로 늘어놓았습니다. 해가 움직이는 방향입니다.</p>
+        <p class="last">우리가 당연하게 여기는 '나를 기준으로 한 방향'도 여러 가능성 가운데 하나일 뿐입니다.</p>
+      </div>
+      <p class="mono src">출처 — Boroditsky &amp; Gaby, Psychological Science 2010 · Scientific American 2011</p>
+    </article>
+  </section>
+
+  <section class="contents">
+    <h3 class="mono">이번 주 차례</h3>
+    <ol>
+      <li><span class="mono">01</span><span class="mono">월 · 언어학</span><span class="t">왼쪽과 오른쪽이 없는 언어</span></li>
+      <li><span class="mono">02</span><span class="mono">화 · 철학</span><span class="t">몽테뉴와 '에세이'라는 말</span></li>
+      <li><span class="mono">03</span><span class="mono">수 · 역사</span><span class="t">알렉산드리아 도서관이 사라진 방식</span></li>
+      <li><span class="mono">04</span><span class="mono">목 · 문학</span><span class="t">알라딘은 『천일야화』에 없었다</span></li>
+      <li><span class="mono">05</span><span class="mono">금 · 사회</span><span class="t">시간대를 만든 건 철도회사였다</span></li>
+      <li><span class="mono">06</span><span class="mono">토 · 미술</span><span class="t">원근법은 하나의 실험에서 시작됐다</span></li>
+      <li><span class="mono">07</span><span class="mono">일 · 한국사</span><span class="t">세종이 신하들에게 준 독서 휴가</span></li>
+    </ol>
+  </section>
+
+  <section class="promise">
+    <div><span class="mono">고를 수 없습니다</span>관심사를 묻지 않습니다. 이번 주에 가장 오래 남을 이야기는 스스로는 찾아보지 않았을 분야에서 옵니다.</div>
+    <div><span class="mono">두 번 확인합니다</span>모든 글은 믿을 만한 출처 두 곳에서 확인한 뒤에 보냅니다. 흔한 상식이나 어디서나 보는 뉴스는 보내지 않습니다.</div>
+    <div><span class="mono">3분이면 끝납니다</span>하루 한 편, 다 읽으면 그걸로 끝입니다. 광고도, 끝없는 피드도 없습니다.</div>
+  </section>
+
+  <section class="join">
+    <p>첫 독자 300명에게는 독자 번호가 붙습니다.</p>
+    <form class="form" style="flex:1;max-width:470px" onsubmit="event.preventDefault()"><input type="email" placeholder="이메일 주소" required><button>신청</button></form>
+  </section>
+  <footer class="mono"><span>바깥 · 2026</span><span>이메일은 글 발송에만 사용합니다</span></footer>
+</div>
+</body>
+</html>

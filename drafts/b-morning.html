@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바깥 — 시안 B · 아침 알림</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0b;--ink:#efebe2;--mute:#8d887d;--line:#2a2924;--amber:#e3b25c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:1180px;margin:0 auto;padding:0 32px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.logo{font-family:'Gowun Batang';font-weight:700;font-size:22px;letter-spacing:.06em}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:9px 14px;border-radius:999px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:calc(100vh - 90px);padding-bottom:40px}
+.eyebrow{font-size:13px;color:var(--amber);letter-spacing:.08em;margin-bottom:26px}
+h1{font-weight:700;font-size:clamp(38px,5.2vw,68px);line-height:1.22;letter-spacing:-.035em;word-break:keep-all}
+h1 .s{font-family:'Gowun Batang';font-weight:400;letter-spacing:-.02em;color:#d7d1c4}
+.dek{margin:28px 0 36px;font-size:18px;line-height:1.75;color:#bdb7aa;max-width:28em;word-break:keep-all}
+.form{display:flex;gap:8px;max-width:460px}
+.form input{flex:1;min-width:0;background:#171714;border:1px solid var(--line);border-radius:12px;padding:16px;font:inherit;font-size:15px;color:var(--ink)}
+.form input:focus{outline:none;border-color:var(--amber)}
+.form button{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:0 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:52px}
+.note{margin-top:12px;font-size:13px;color:var(--mute)}
+/* phone */
+.stage{display:flex;justify-content:center;position:relative}
+.phone{width:330px;height:680px;border-radius:52px;padding:12px;background:#1c1c1a;box-shadow:0 0 0 1px #34332e,0 40px 90px rgba(0,0,0,.6)}
+.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:
+  radial-gradient(120% 70% at 50% 0%,#3b3a52 0%,#1b1b28 45%,#0b0b10 100%)}
+.screen::after{content:"";position:absolute;inset:0;background:url(img/flammarion.jpg) center 30%/cover;opacity:.16;mix-blend-mode:screen}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:20px;background:#000;z-index:3}
+.lock{position:relative;z-index:2;text-align:center;padding-top:70px;color:#f3f0ea}
+.lock .date{font-size:16px;font-weight:600;opacity:.85}
+.lock .time{font-size:88px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.noti{position:absolute;z-index:2;left:12px;right:12px;bottom:118px;border-radius:22px;padding:13px 14px 15px;background:rgba(245,242,236,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#16150f;animation:drop .9s cubic-bezier(.2,.8,.2,1) .4s both}
+.noti .row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4a473f}
+.noti .app{width:22px;height:22px;border-radius:6px;background:#0d0d0b;color:#efebe2;font-family:'Gowun Batang';font-weight:700;font-size:13px;display:grid;place-items:center}
+.noti .row .t{margin-left:auto}
+.noti b{display:block;margin-top:8px;font-size:15px;font-weight:700}
+.noti p{font-size:14px;line-height:1.45;margin-top:2px;color:#2c2a24}
+.noti2{bottom:44px;opacity:.55;transform:scale(.94);animation:none;filter:blur(.2px)}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.noti{animation:none}}
+/* sections */
+section.band{border-top:1px solid var(--line);padding:84px 0}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:64px}
+.label{font-size:13px;color:var(--amber);letter-spacing:.08em;margin-bottom:16px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.4;letter-spacing:-.025em;font-weight:700;word-break:keep-all}
+.read{background:#f3efe6;color:#1b1a16;border-radius:20px;padding:40px 44px}
+.read .k{font-size:13px;color:#7c776b;margin-bottom:8px}
+.read h3{font-family:'Gowun Batang';font-weight:700;font-size:28px;line-height:1.4;margin-bottom:22px;word-break:keep-all}
+.read p{font-family:'Gowun Batang';font-size:17px;line-height:1.95;margin-bottom:14px;word-break:keep-all}
+.read .end{color:#8a5a12}
+.read .src{font-family:'Pretendard Variable';font-size:12.5px;color:#7c776b;margin-top:22px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:40px}
+.day{border:1px solid var(--line);border-radius:16px;padding:16px 14px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.day .d{font-size:13px;color:var(--mute)}
+.day .f{font-family:'Gowun Batang';font-size:16px;line-height:1.5;word-break:keep-all}
+.day.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.on .d{color:#6d685e}
+.end-cta{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:30px}
+footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between}
+@media (max-width:860px){
+  .page{padding:0 20px}
+  .hero{grid-template-columns:1fr;min-height:0;gap:44px;padding-top:12px}
+  .dek{font-size:16.5px}
+  .phone{width:290px;height:600px;border-radius:46px}
+  .lock .time{font-size:76px}
+  .noti{bottom:106px}
+  section.band{padding:60px 0}
+  .split{grid-template-columns:1fr;gap:28px}
+  .read{padding:28px 24px}
+  .read h3{font-size:23px}
+  .read p{font-size:16px}
+  .week{grid-template-columns:1fr 1fr;gap:8px}
+  .day{min-height:96px}
+  .end-cta{flex-direction:column;align-items:stretch}
+  footer{flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav><span class="logo">바깥</span><a href="#join">첫 독자 신청</a></nav>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">매일 아침 7:30 · 하루 한 편</div>
+      <h1>당신이 고르지 않은<br><span class="s">교양 한 편이</span><br>아침마다 도착합니다.</h1>
+      <p class="dek">알고리즘은 좋아할 것만 보여줍니다. 바깥은 관심사 바깥에서 인문·교양 한 편을 골라 보냅니다. 3분이면 읽고, 그걸로 끝입니다.</p>
+      <form class="form" id="join" onsubmit="event.preventDefault();this.outerHTML='<p style=font-size:17px>신청해주셔서 고맙습니다. 첫 편은 이 주소로 갑니다.</p>'"><input type="email" placeholder="이메일 주소" required><button>첫 독자 신청</button></form>
+      <p class="note">첫 독자 300명 모집 · 광고 없음</p>
+    </div>
+    <div class="stage">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="lock"><div class="date">12월 1일 월요일</div><div class="time">7:30</div></div>
+        <div class="noti noti2"><div class="row"><span class="app">바</span>바깥<span class="t">어제</span></div><b>철학 — 몽테뉴와 '에세이'라는 말</b></div>
+        <div class="noti"><div class="row"><span class="app">바</span>바깥<span class="t">지금</span></div><b>오늘의 교양 · 언어학</b><p>왼쪽과 오른쪽이 없는 언어. 호주의 한 원주민 마을에서는 컵을 옮길 때도 동서남북으로 말합니다.</p></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="split">
+      <div><div class="label">알림을 누르면</div><h2>긴 글이 아닙니다.<br>잘 고른 한 편입니다.</h2></div>
+      <div class="read">
+        <div class="k">월 · 언어학 · 약 3분</div>
+        <h3>왼쪽과 오른쪽이 없는 언어</h3>
+        <p>호주 퀸즐랜드의 원주민 마을 폼퓨로에서 쓰는 쿠크 타요레어에는 '왼쪽', '오른쪽'이라는 말이 없습니다. 대신 동서남북으로 말합니다. 그래서 이 말을 쓰는 사람들은 실내에서도 늘 방위를 알고 있습니다.</p>
+        <p>시간 순서대로 이어지는 그림 카드를 정렬하게 했더니, 이들은 어느 쪽을 보고 앉았든 카드를 동쪽에서 서쪽으로 늘어놓았습니다. 해가 움직이는 방향입니다.</p>
+        <p class="end">우리가 당연하게 여기는 '나를 기준으로 한 방향'도 여러 가능성 가운데 하나일 뿐입니다.</p>
+        <div class="src">출처 — Boroditsky &amp; Gaby, Psychological Science 2010 · Scientific American 2011</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="label">주제는 고를 수 없습니다</div>
+    <h2>요일마다 분야가 바뀝니다.<br>이번 주에 가장 오래 남을 이야기는 아마 스스로는 찾지 않았을 쪽에서 옵니다.</h2>
+    <div class="week">
+      <div class="day on"><span class="d">월 · 언어학</span><span class="f">왼쪽과 오른쪽이 없는 언어</span></div>
+      <div class="day"><span class="d">화 · 철학</span><span class="f">몽테뉴와 '에세이'라는 말</span></div>
+      <div class="day"><span class="d">수 · 역사</span><span class="f">알렉산드리아 도서관이 사라진 방식</span></div>
+      <div class="day"><span class="d">목 · 문학</span><span class="f">알라딘은 『천일야화』에 없었다</span></div>
+      <div class="day"><span class="d">금 · 사회</span><span class="f">시간대를 만든 건 철도회사였다</span></div>
+      <div class="day"><span class="d">토 · 미술</span><span class="f">원근법은 하나의 실험에서 시작됐다</span></div>
+      <div class="day"><span class="d">일 · 한국사</span><span class="f">세종이 신하들에게 준 독서 휴가</span></div>
+    </div>
+  </section>
+
+  <section class="band end-cta">
+    <h2>내일 아침 7시 30분,<br>첫 편을 받아보세요.</h2>
+    <form class="form" style="flex:1" onsubmit="event.preventDefault()"><input type="email" placeholder="이메일 주소" required><button>신청</button></form>
+  </section>
+  <footer><span>바깥</span><span>모든 글은 출처 두 곳에서 확인합니다 · 이메일은 글 발송에만 사용합니다</span></footer>
+</div>
+</body>
+</html>

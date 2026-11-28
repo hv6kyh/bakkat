@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바깥 — 시안 C · 독자 카드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{--green:#1e3329;--green2:#253d31;--cream:#f2ead8;--card:#f7f1e3;--ink:#1a1a16;--mute:#9faea3;--red:#b8321f;--gold:#c9a96a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--green);color:var(--cream);font-family:'Pretendard Variable',Pretendard,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono','Pretendard Variable',Pretendard,sans-serif;font-size:12px;letter-spacing:.03em}
+.page{max-width:1160px;margin:0 auto;padding:0 32px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid rgba(242,234,216,.16)}
+.logo{font-family:'Hahmlet';font-weight:700;font-size:22px;letter-spacing:.3em}
+nav .mono{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:80px 0 96px}
+h1{font-family:'Hahmlet';font-weight:600;font-size:clamp(44px,6vw,82px);line-height:1.12;letter-spacing:-.03em;word-break:keep-all}
+.dek{margin:28px 0 38px;font-family:'Hahmlet';font-weight:300;font-size:19px;line-height:1.8;color:#d9d1bd;max-width:27em;word-break:keep-all}
+.form{display:flex;max-width:460px;background:var(--cream);border-radius:4px;padding:5px}
+.form input{flex:1;min-width:0;border:0;background:transparent;padding:13px 12px;font:inherit;font-size:15px;color:var(--ink)}
+.form input:focus{outline:none}
+.form button{border:0;background:var(--ink);color:var(--cream);border-radius:3px;padding:0 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:46px}
+.note{margin-top:12px;color:#a9b5a8}
+/* card */
+.cardwrap{display:flex;justify-content:center;perspective:1200px}
+.card{width:440px;max-width:100%;aspect-ratio:1.586;background:var(--card);color:var(--ink);border-radius:10px;padding:24px 26px;position:relative;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.05);background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(26,26,22,.07) 27px 28px)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.card .brand{font-family:'Hahmlet';font-weight:700;font-size:22px;letter-spacing:.28em}
+.card .kind{text-align:right;line-height:1.5}
+.card .no{font-family:'Hahmlet';font-weight:700;font-size:54px;letter-spacing:.02em;margin-top:14px;line-height:1}
+.card .no small{font-family:'IBM Plex Mono';font-weight:500;font-size:12px;letter-spacing:.06em;vertical-align:middle;margin-right:10px}
+.card .fields{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:16px;width:66%}
+.card .fields div{border-bottom:1px solid rgba(26,26,22,.35);padding-bottom:3px;display:flex;justify-content:space-between}
+.card .fields span:last-child{font-family:'Hahmlet';font-size:13px}
+.stamp{position:absolute;right:22px;bottom:20px;width:96px;height:96px;border:2.5px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;transform:rotate(14deg);opacity:.85;font-family:'Hahmlet';font-weight:700;font-size:13px;line-height:1.35}
+.stamp::before{content:"";position:absolute;inset:5px;border:1px solid var(--red);border-radius:50%}
+.card2{position:absolute;transform:rotate(5deg) translate(26px,18px);background:#e7dcc3;z-index:-1;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.stack{position:relative;z-index:0}
+/* catalog */
+section.cat{background:var(--cream);color:var(--ink);border-radius:6px;padding:64px 56px;margin-bottom:28px}
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:24px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.cat-head h2{font-family:'Hahmlet';font-weight:600;font-size:34px;letter-spacing:-.02em;word-break:keep-all}
+.cat-head .mono{color:#6c665a}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:90px 120px 1fr 90px;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(26,26,22,.18)}
+.rows .call{font-family:'IBM Plex Mono';font-weight:500;font-size:15px;color:var(--red)}
+.rows .t{font-family:'Hahmlet';font-size:20px;word-break:keep-all}
+.rows .d{text-align:right;color:#6c665a}
+.sample{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;padding:72px 0;border-top:1px solid rgba(242,234,216,.16)}
+.sample h3{font-family:'Hahmlet';font-weight:600;font-size:30px;line-height:1.4;word-break:keep-all}
+.sample .mono{color:var(--gold);display:block;margin-bottom:14px}
+.sample p{font-family:'Hahmlet';font-weight:300;font-size:17.5px;line-height:1.95;color:#e3dccb;margin-bottom:14px;word-break:keep-all}
+.sample p.e{color:var(--gold);font-weight:400}
+.sample .src{color:#93a294;margin-top:18px}
+.final{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:56px 0;border-top:1px solid rgba(242,234,216,.16)}
+.final h2{font-family:'Hahmlet';font-weight:600;font-size:32px;line-height:1.4;word-break:keep-all}
+footer{padding:20px 0 44px;color:#93a294;display:flex;justify-content:space-between;gap:10px}
+@media (max-width:860px){
+  .page{padding:0 18px}
+  nav .mono{display:none}
+  .hero{grid-template-columns:1fr;padding:44px 0 64px;gap:56px}
+  .dek{font-size:17px}
+  .cardwrap{order:-1;padding:0 8px}
+  .card{padding:16px 18px;transform:rotate(-3deg)}
+  .card .brand{font-size:17px}
+  .card .no{font-size:40px;margin-top:10px}
+  .card .fields{margin-top:10px;gap:4px 12px}
+  .card .fields span:last-child{font-size:12px}
+  .stamp{width:72px;height:72px;font-size:11px;right:14px;bottom:12px}
+  .card2{transform:rotate(4deg) translate(12px,12px)}
+  section.cat{padding:36px 20px}
+  .cat-head{flex-direction:column;align-items:flex-start}
+  .cat-head h2{font-size:25px}
+  .rows li{grid-template-columns:52px 1fr;gap:4px 12px}
+  .rows .k{grid-column:2;order:-1;font-size:11px}
+  .rows .t{grid-column:2;font-size:17px}
+  .rows .d{display:none}
+  .rows .call{grid-row:span 2;font-size:13px}
+  .sample{grid-template-columns:1fr;gap:16px;padding:52px 0}
+  .sample h3{font-size:24px}
+  .sample p{font-size:16.5px}
+  .final{flex-direction:column;align-items:stretch}
+  .final h2{font-size:24px}
+  footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav><span class="logo">바깥</span><span class="mono">READER'S CARD · 첫 독자 300명</span></nav>
+  <section class="hero">
+    <div>
+      <h1>교양은<br>티가 납니다.</h1>
+      <p class="dek">매일 아침 한 편, 스스로는 찾아보지 않았을 인문·교양을 보내드립니다. 같은 뉴스를 본 사람들 사이에서, 당신이 꺼낼 이야기는 달라집니다.</p>
+      <form class="form" onsubmit="event.preventDefault();this.outerHTML='<p style=font-size:17px>신청해주셔서 고맙습니다. 독자 번호는 첫 편과 함께 보내드립니다.</p>'"><input type="email" placeholder="이메일 주소" required><button>독자 카드 받기</button></form>
+      <p class="mono note">첫 300명에게만 번호가 붙습니다 · 광고 없음</p>
+    </div>
+    <div class="cardwrap"><div class="stack">
+      <div class="card card2"></div>
+      <div class="card">
+        <div class="top"><span class="brand">바깥</span><span class="mono kind">READER'S CARD<br>독자 카드</span></div>
+        <div class="no"><small>No.</small>0001</div>
+        <div class="fields">
+          <div><span class="mono">발급</span><span>2026. 12</span></div>
+          <div><span class="mono">분류</span><span>인문·교양</span></div>
+          <div><span class="mono">수신</span><span>매일 07:30</span></div>
+          <div><span class="mono">서명</span><span></span></div>
+        </div>
+        <div class="stamp">첫 독자<br>300</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><h2>이번 주 대출 목록</h2><span class="mono">분류 번호는 한국십진분류(KDC)</span></div>
+    <ul class="rows">
+      <li><span class="call">700</span><span class="mono k">월 · 언어</span><span class="t">왼쪽과 오른쪽이 없는 언어</span><span class="mono d">3분</span></li>
+      <li><span class="call">100</span><span class="mono k">화 · 철학</span><span class="t">몽테뉴와 '에세이'라는 말</span><span class="mono d">3분</span></li>
+      <li><span class="call">900</span><span class="mono k">수 · 역사</span><span class="t">알렉산드리아 도서관이 사라진 방식</span><span class="mono d">3분</span></li>
+      <li><span class="call">800</span><span class="mono k">목 · 문학</span><span class="t">알라딘은 『천일야화』에 없었다</span><span class="mono d">3분</span></li>
+      <li><span class="call">300</span><span class="mono k">금 · 사회</span><span class="t">시간대를 만든 건 철도회사였다</span><span class="mono d">3분</span></li>
+      <li><span class="call">600</span><span class="mono k">토 · 예술</span><span class="t">원근법은 하나의 실험에서 시작됐다</span><span class="mono d">3분</span></li>
+      <li><span class="call">911</span><span class="mono k">일 · 한국사</span><span class="t">세종이 신하들에게 준 독서 휴가</span><span class="mono d">3분</span></li>
+    </ul>
+  </section>
+
+  <section class="sample">
+    <div><span class="mono">911 · 일요일의 한 편</span><h3>세종이 신하들에게 준 독서 휴가</h3></div>
+    <div>
+      <p>1426년 12월, 세종은 집현전의 젊은 학사 권채, 신석견, 남수문에게 관청 일을 쉬고 집에서 책만 읽게 했습니다. 비용은 나라가 댔습니다. 이것이 '사가독서(賜暇讀書)'입니다.</p>
+      <p>처음에는 집이나 조용한 절에서 읽게 했는데, 성종 때인 1483년에는 용산의 빈 절을 고쳐 독서만을 위한 공간인 독서당을 만들었습니다.</p>
+      <p class="e">600년 전에도, 깊이 읽으려면 일에서 떨어진 시간이 필요하다고 보았습니다.</p>
+      <p class="mono src">출처 — 한국민족문화대백과사전 「사가독서」·「독서당」 · 국가유산청</p>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>독자 번호는 먼저 신청한<br>순서대로 붙습니다.</h2>
+    <form class="form" style="flex:1;max-width:460px" onsubmit="event.preventDefault()"><input type="email" placeholder="이메일 주소" required><button>신청</button></form>
+  </section>
+  <footer class="mono"><span>바깥 · 2026</span><span>모든 글은 출처 두 곳에서 확인합니다 · 이메일은 글 발송에만 사용합니다</span></footer>
+</div>
+</body>
+</html>
