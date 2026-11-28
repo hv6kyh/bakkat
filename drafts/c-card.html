@@ -26,7 +26,7 @@ h1{font-family:'Hahmlet';font-weight:600;font-size:clamp(44px,6vw,82px);line-hei
 .note{margin-top:12px;color:#a9b5a8}
 /* card */
 .cardwrap{display:flex;justify-content:center;perspective:1200px}
-.card{width:440px;max-width:100%;aspect-ratio:1.586;background:var(--card);color:var(--ink);border-radius:10px;padding:24px 26px;position:relative;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.05);background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(26,26,22,.07) 27px 28px)}
+.card{width:100%;aspect-ratio:1.586;background:var(--card);color:var(--ink);border-radius:10px;padding:24px 26px;position:relative;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.05);background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(26,26,22,.07) 27px 28px)}
 .card .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .card .brand{font-family:'Hahmlet';font-weight:700;font-size:22px;letter-spacing:.28em}
 .card .kind{text-align:right;line-height:1.5}
@@ -37,8 +37,9 @@ h1{font-family:'Hahmlet';font-weight:600;font-size:clamp(44px,6vw,82px);line-hei
 .card .fields span:last-child{font-family:'Hahmlet';font-size:13px}
 .stamp{position:absolute;right:22px;bottom:20px;width:96px;height:96px;border:2.5px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;transform:rotate(14deg);opacity:.85;font-family:'Hahmlet';font-weight:700;font-size:13px;line-height:1.35}
 .stamp::before{content:"";position:absolute;inset:5px;border:1px solid var(--red);border-radius:50%}
-.card2{position:absolute;transform:rotate(5deg) translate(26px,18px);background:#e7dcc3;z-index:-1;box-shadow:0 20px 40px rgba(0,0,0,.25)}
-.stack{position:relative;z-index:0}
+.card2{position:absolute;inset:0;width:100%;transform:rotate(5deg) translate(26px,18px);background:#e7dcc3;z-index:-1;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.stack{position:relative;z-index:0;width:100%;max-width:440px}
+.hero>*{min-width:0}
 /* catalog */
 section.cat{background:var(--cream);color:var(--ink);border-radius:6px;padding:64px 56px;margin-bottom:28px}
 .cat-head{display:flex;justify-content:space-between;align-items:end;gap:24px;border-bottom:2px solid var(--ink);padding-bottom:18px}
