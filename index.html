@@ -1,134 +1,133 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>바깥 — 매일 아침, 관심사 바깥의 교양 한 편</title>
-<meta name="description" content="알고리즘이 고르지 않은 인문·교양을 하루 한 편 보내드립니다. 첫 독자 300명 모집 중.">
-<meta property="og:title" content="바깥 — 매일 아침, 관심사 바깥의 교양 한 편">
-<meta property="og:description" content="알고리즘이 고르지 않은 인문·교양을 하루 한 편. 첫 독자 300명 모집 중.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="당신의 알고리즘은 이미 아는 것만 보여줍니다. 바깥은 매일 아침, 스스로는 고르지 않았을 인문·교양 한 편을 보냅니다.">
+<meta property="og:title" content="바깥 — 더 중요한 것은 바깥에 있습니다"><meta property="og:description" content="매일 아침, 관심사 바깥의 인문·교양 한 편. 첫 독자 300명 모집 중."><meta property="og:type" content="website"><meta property="og:image" content="https://hv6kyh.github.io/bakkat/assets/flammarion.jpg">
+<title>바깥 — 더 중요한 것은 바깥에 있습니다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link href="assets/base.css?v=4" rel="stylesheet">
 <style>
-  :root{--ink:#1d1b18;--sub:#6b655c;--line:#ddd6ca;--paper:#f7f3ec;--accent:#3d4a3a}
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--paper);color:var(--ink)}
-  body{font-family:'Noto Serif KR',serif;line-height:1.85;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:560px;margin:0 auto;padding:56px 24px 72px}
-  .mark{font-size:15px;letter-spacing:.35em;color:var(--sub);margin-bottom:56px}
-  h1{font-weight:600;font-size:28px;line-height:1.5;margin:0 0 20px;word-break:keep-all}
-  .lead{font-size:16.5px;color:#3a362f;margin:0 0 36px;word-break:keep-all}
-  form{display:flex;gap:8px;margin:0 0 10px}
-  input[type=email]{flex:1;min-width:0;font:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);border-radius:2px}
-  input[type=email]:focus{outline:none;border-color:var(--accent)}
-  button{font:inherit;font-size:15px;padding:13px 18px;background:var(--ink);color:var(--paper);border:0;border-radius:2px;cursor:pointer;white-space:nowrap}
-  button:disabled{opacity:.5}
-  .fine{font-size:12.5px;color:var(--sub);margin:0 0 8px;word-break:keep-all}
-  .done{display:none;padding:18px 0 4px;font-size:15.5px;word-break:keep-all}
-  .done.show{display:block}
-  hr{border:0;border-top:1px solid var(--line);margin:56px 0 40px}
-  .label{font-size:13px;letter-spacing:.2em;color:var(--sub);margin-bottom:18px}
-  article .kicker{font-size:13px;color:var(--sub);margin-bottom:6px}
-  article h2{font-size:21px;font-weight:600;line-height:1.55;margin:0 0 18px;word-break:keep-all}
-  article p{font-size:16px;margin:0 0 16px;word-break:keep-all}
-  article .close{color:var(--accent)}
-  article .src{font-size:12.5px;color:var(--sub);margin-top:22px}
-  ul.week{list-style:none;padding:0;margin:0;font-size:15px}
-  ul.week li{display:flex;gap:18px;padding:9px 0;border-bottom:1px solid var(--line)}
-  ul.week li span:first-child{color:var(--sub);width:1.4em}
-  .why p{font-size:15.5px;margin:0 0 14px;word-break:keep-all}
-  .bottom{margin-top:48px}
-  footer{margin-top:64px;font-size:12px;color:var(--sub)}
-</style>
-<script>
+.h2{border-bottom:1px solid var(--ink)}
+.h2 .g{min-height:calc(100svh - 61px);align-items:stretch}
+.h2 .copy{grid-column:1/7;display:flex;flex-direction:column;justify-content:space-between;padding:var(--s5) 0 var(--s5);border-right:1px solid var(--ink);padding-right:var(--gutter)}
+.h2 .eyebrow{display:flex;justify-content:space-between}
+.h2 h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,6.2vw,104px);line-height:1.08;letter-spacing:-.035em;margin:var(--s5) 0}
+.h2 h1 em{font-style:normal;color:var(--red)}
+.h2 .dek{font-family:var(--serif);font-weight:300;font-size:19px;line-height:1.75;color:var(--ink-2);max-width:30em;margin-bottom:var(--s4)}
+.h2 .media{grid-column:7/13;padding:var(--s4) 0 var(--s4) 0;display:flex;flex-direction:column;gap:14px}
+.h2 .frame{position:relative;flex:1;min-height:420px;overflow:hidden;background:var(--paper-2)}
+.h2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h2 .capbar{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);padding-top:10px}
+.h2 .prog{height:2px;background:var(--hair);position:relative;overflow:hidden}
+.h2 .prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink)}
+@media (max-width:900px){.h2 .g{min-height:0}.h2 .copy{grid-column:1/5;border-right:0;padding:var(--s4) 0 var(--s4)}.h2 h1{margin:var(--s4) 0}.h2 .media{grid-column:1/5;order:-1;padding:var(--s3) 0 0}.h2 .frame{min-height:0;aspect-ratio:4/3;flex:none}.h2 .dek{font-size:17px}}
+
+.h3{position:relative;height:250svh;background:var(--paper)}
+.h3 .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.h3 .art{position:absolute;inset:0;background:url(assets/flammarion.jpg) 20% 60%/cover no-repeat;transform-origin:18% 64%;will-change:transform;filter:contrast(1.08)}
+.h3 .veil{position:absolute;inset:0;background:linear-gradient(270deg,rgba(251,250,246,.97) 0%,rgba(251,250,246,.93) 34%,rgba(251,250,246,.55) 50%,rgba(251,250,246,0) 66%)}
+.h3 .in{position:relative;z-index:2;height:100%;display:flex;align-items:center}
+.h3 .col{grid-column:7/13;display:flex;flex-direction:column;gap:var(--s4)}
+.h3 h1{font-family:var(--serif);font-weight:600;font-size:clamp(46px,6.4vw,112px);line-height:1.08;letter-spacing:-.04em}
+.h3 h1 span{display:block}
+.h3 #l2{color:var(--red)}
+.h3 .box{display:flex;flex-direction:column;gap:16px;max-width:520px}
+.h3 .box p{font-family:var(--serif);font-weight:300;font-size:18px;line-height:1.75;color:var(--ink-2)}
+.h3 .cap{position:absolute;z-index:2;left:var(--margin);bottom:24px;background:var(--paper);padding:4px 8px}
+.h3 .hint{position:absolute;z-index:2;right:var(--margin);bottom:24px}
+@media (max-width:900px){.h3 .art{inset:0 0 44% 0;background-position:8% 88%;transform-origin:22% 80%}.h3 .veil{background:linear-gradient(0deg,rgba(251,250,246,1) 0%,rgba(251,250,246,1) 44%,rgba(251,250,246,0) 52%)}.h3 .in{align-items:flex-end;padding-bottom:var(--s5)}.h3 .col{grid-column:1/5;gap:var(--s3)}.h3 h1{font-size:clamp(40px,11.5vw,60px)}.h3 .box p{font-size:16px}.h3 .cap{display:none}}
+</style><script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias set_config reset people.set people.set_once opt_out_capturing opt_in_capturing has_opted_out_capturing get_distinct_id".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_LxlxkRPR9GLVWjdOY0cStbiQgEOMXT9TuI1itugRnMv',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',autocapture:false,capture_pageview:false,capture_pageleave:true,disable_session_recording:true,advanced_disable_flags:true});
-</script>
-</head>
-<body>
-<div class="wrap">
-  <div class="mark">바 깥</div>
-
-  <h1 id="h1"></h1>
-  <p class="lead" id="lead"></p>
-
-  <form id="f1" class="signup"><input type="email" name="email" placeholder="이메일 주소" required autocomplete="email"><button type="submit">첫 독자 신청</button></form>
-  <p class="fine">첫 독자 300명을 먼저 모십니다. 발송이 시작되면 이메일로 하루 한 편씩 보내드립니다.</p>
-  <div class="done" id="done1">신청해주셔서 고맙습니다. 첫 편이 준비되면 이 주소로 보내드리겠습니다.</div>
-
-  <hr>
-  <div class="label">이런 글이 옵니다</div>
-  <article>
-    <div class="kicker">언어학</div>
-    <h2>왼쪽과 오른쪽이 없는 언어</h2>
-    <p>호주 퀸즐랜드의 원주민 마을 폼퓨로에서 쓰는 쿠크 타요레어에는 '왼쪽', '오른쪽'이라는 말이 없습니다. 대신 동서남북으로 말합니다. "컵을 조금 북쪽으로 옮겨줘"처럼 아주 작은 공간에서도 그렇습니다. 그래서 이 말을 쓰는 사람들은 실내에서도 늘 방위를 알고 있습니다.</p>
-    <p>인지과학자 레라 보로디츠키가 시간 순서대로 이어지는 그림 카드를 정렬하게 했더니, 이들은 어느 쪽을 보고 앉았든 카드를 동쪽에서 서쪽으로 늘어놓았습니다. 해가 움직이는 방향입니다.</p>
-    <p class="close">우리가 당연하게 여기는 '나를 기준으로 한 방향'도 여러 가능성 가운데 하나일 뿐입니다.</p>
-    <div class="src">출처: Boroditsky &amp; Gaby, Psychological Science (2010) · Boroditsky, Scientific American (2011)</div>
-  </article>
-
-  <hr>
-  <div class="label">한 주의 흐름</div>
-  <ul class="week">
-    <li><span>월</span><span>언어학</span></li>
-    <li><span>화</span><span>철학</span></li>
-    <li><span>수</span><span>역사</span></li>
-    <li><span>목</span><span>문학</span></li>
-    <li><span>금</span><span>사회</span></li>
-    <li><span>토</span><span>미술</span></li>
-    <li><span>일</span><span>한국사</span></li>
-  </ul>
-
-  <hr>
-  <div class="label">바깥이 하는 일</div>
-  <div class="why">
-    <p>주제는 고를 수 없습니다. 관심사를 묻지도 않습니다. 이번 주에 가장 오래 남을 이야기는 아마 스스로는 찾아보지 않았을 분야에서 올 것이기 때문입니다.</p>
-    <p>모든 글은 믿을 만한 출처 두 곳에서 확인한 뒤에 보냅니다. 흔한 상식이나 어디서나 보는 뉴스는 보내지 않습니다.</p>
-    <p>하루 한 편, 3분이면 읽습니다. 다 읽으면 그걸로 끝입니다. 광고도, 끝없는 피드도 없습니다.</p>
-  </div>
-
-  <div class="bottom">
-    <form id="f2" class="signup"><input type="email" name="email" placeholder="이메일 주소" required autocomplete="email"><button type="submit">첫 독자 신청</button></form>
-    <div class="done" id="done2">신청해주셔서 고맙습니다. 첫 편이 준비되면 이 주소로 보내드리겠습니다.</div>
-  </div>
-
-  <footer>수집한 이메일은 바깥의 글 발송과 발송 시작 안내에만 사용합니다. 언제든 회신으로 삭제를 요청하실 수 있습니다.</footer>
+</script><script>(function(){var q=new URLSearchParams(location.search),h=q.get('h');if(h!=='a2'&&h!=='a3'){h=localStorage.getItem('bk_h');if(h!=='a2'&&h!=='a3')h=Math.random()<.5?'a2':'a3';}localStorage.setItem('bk_h',h);document.documentElement.setAttribute('data-hero',h);window.BK_HERO=h;})();</script>
+<style>html[data-hero=a2] .h3{display:none}html[data-hero=a3] .h2{display:none}.done{font-size:18px;line-height:1.6;padding:8px 0}</style></head><body>
+<header class="hdr "><div class="wrap g">
+<a class="logo" href="#">바깥</a>
+<nav><a href="#today">오늘의 한 편</a><a href="#week">이번 주</a><a href="#how">원칙</a></nav>
+<a class="cta" href="#join">첫 독자 신청</a></div></header>
+<section class="h2"><div class="wrap g">
+<div class="copy">
+<div class="eyebrow mono"><span>No. 001</span><span class="k">하루 한 편, 관심사 바깥의 교양</span></div>
+<div><h1>더 중요한 것은<br><em>바깥</em>에<br>있습니다.</h1>
+<p class="dek">당신의 알고리즘은 이미 아는 것만 더 보여줍니다. 바깥은 매일 아침, 스스로는 고르지 않았을 인문·교양 한 편을 보냅니다.</p>
+<form class="form signup"><input type="email" name="email" placeholder="이메일 주소" required aria-label="이메일 주소" autocomplete="email"><button type="submit">첫 독자 신청</button></form><p class="done serif" hidden>신청해주셔서 고맙습니다. 첫 편이 준비되면 이 주소로 보내드리겠습니다.</p><p class="mono k form-note">첫 독자 300명 · 광고 없음 · 언제든 해지</p></div>
 </div>
-<script>
-(function(){
-  var q=new URLSearchParams(location.search);
-  var copy={
-    a:{h:'보던 것만 보면,<br>생각도 거기서 멈춥니다.',l:'알고리즘은 당신이 좋아할 것만 보여줍니다. 바깥은 매일 아침, 당신이 고르지 않았을 인문·교양 한 편을 보내드립니다.'},
-    b:{h:'교양은<br>티가 납니다.',l:'매일 아침 한 편, 스스로는 찾아보지 않았을 인문·교양을 보내드립니다. 같은 뉴스를 본 사람들 사이에서, 당신이 꺼낼 이야기는 달라집니다.'}
-  };
-  var v=q.get('v');
-  if(!copy[v]){v=localStorage.getItem('bk_v');if(!copy[v]){v=Math.random()<.5?'a':'b';}}
-  localStorage.setItem('bk_v',v);
-  document.getElementById('h1').innerHTML=copy[v].h;
-  document.getElementById('lead').textContent=copy[v].l;
-  var props={app:'bakkat',variant:v};
-  if(q.has('qa'))props.qa=true;
-  try{posthog.register(props);posthog.capture('$pageview');}catch(e){}
-  var signed=localStorage.getItem('bk_signed');
-  function markDone(){document.querySelectorAll('.signup').forEach(function(f){f.style.display='none'});document.querySelectorAll('.done').forEach(function(d){d.classList.add('show')});}
-  if(signed)markDone();
-  document.querySelectorAll('.signup').forEach(function(f){
-    f.addEventListener('submit',function(ev){
-      ev.preventDefault();
-      var email=f.email.value.trim().toLowerCase();
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return;
-      f.querySelector('button').disabled=true;
-      try{
-        posthog.identify(email,{email:email,bakkat_variant:v,bakkat_signup_at:new Date().toISOString()});
-        posthog.capture('waitlist_signup',{form:f.id,email:email});
-      }catch(e){}
-      localStorage.setItem('bk_signed','1');
-      markDone();
-    });
-  });
-})();
-</script>
-</body>
-</html>
+<div class="media"><div class="frame"><video muted loop playsinline preload="none" poster="assets/hero-paper.jpg"></video></div>
+<div class="prog"><i id="prog"></i></div>
+<div class="capbar mono"><span id="capA"></span><span id="capB" class="k"></span></div></div>
+</div></section>
+<section class="h3" id="h3"><div class="stick">
+<div class="art" id="art"></div><div class="veil"></div>
+<div class="in"><div class="wrap g"><div class="col">
+<h1><span id="l1">더 중요한 것은</span><span id="l2">바깥에 있습니다.</span></h1>
+<div class="box" id="box"><p>당신의 알고리즘은 이미 아는 것만 더 보여줍니다. 바깥은 매일 아침, 스스로는 고르지 않았을 인문·교양 한 편을 보냅니다.</p><form class="form signup"><input type="email" name="email" placeholder="이메일 주소" required aria-label="이메일 주소" autocomplete="email"><button type="submit">첫 독자 신청</button></form><p class="done serif" hidden>신청해주셔서 고맙습니다. 첫 편이 준비되면 이 주소로 보내드리겠습니다.</p><span class="mono k">첫 독자 300명 · 광고 없음</span></div>
+</div></div></div>
+<span class="cap mono k">플라마리옹 판화, 1888 — 하늘의 끝, 그 바깥</span>
+<span class="hint mono k" id="hint">아래로 스크롤</span>
+</div></section>
+<section class="facts"><div class="wrap g">
+<div class="c3"><span class="mono k">발송</span><b>매일 아침 7:30</b></div>
+<div class="c3"><span class="mono k">분량</span><b>하루 한 편, 3분</b></div>
+<div class="c3"><span class="mono k">분야</span><b>요일마다 7개 분야</b></div>
+<div class="c3"><span class="mono k">모집</span><b>첫 독자 300명</b></div>
+</div></section>
+<section class="sec" id="today"><div class="wrap g">
+<div class="sec-label"><span class="num">01</span><span class="mono k">오늘의 한 편</span></div>
+<div class="sec-body"><div class="today">
+<div class="txt">
+<div class="meta"><span class="mono">수 · 역사</span><span class="mono k">약 3분</span></div>
+<h3>알렉산드리아 도서관이 사라진 방식</h3>
+<p class="first">흔히 알렉산드리아 도서관은 큰 화재 한 번에 사라졌다고 알려져 있습니다. 하지만 기록이 보여주는 것은 수백 년에 걸친 쇠퇴입니다.</p>
+<p>기원전 145년 프톨레마이오스 8세가 지식인들을 추방했고, 도서관장 아리스타르코스도 이때 망명했습니다. 학자와 재정이 빠져나갔고, 기원전 48년 카이사르의 전쟁 때 일부가 불탔습니다. 그 뒤로도 혼란 속에서 천천히 잊혔습니다.</p>
+<p class="close">지식은 극적인 사건보다, 관심과 지원이 끊길 때 더 조용히 사라집니다.</p>
+<p class="mono k src">출처 — World History Encyclopedia · Wikipedia, Library of Alexandria</p>
+</div>
+<figure><img src="assets/t-alex.jpg" alt="고대 알렉산드리아 도서관을 상상해 그린 19세기 판화" loading="lazy"><figcaption class="mono k"><span>O. 폰 코르벤, 19세기 상상도</span><span>퍼블릭 도메인</span></figcaption></figure>
+</div></div></div></section>
+
+<section class="sec" id="week"><div class="wrap g">
+<div class="sec-label"><span class="num">02</span><span class="mono k">이번 주 차례</span></div>
+<div class="sec-body">
+<h2>요일마다 분야가 바뀝니다.<br>무엇이 올지는 열어봐야 압니다.</h2>
+<div class="rail">
+<a class="card"><div class="ph"><div class="type compass"><span>북</span><span>동</span><span>서</span><span>남</span></div></div><div class="row mono"><span>월 · 언어학</span><span class="k">01</span></div><h4>왼쪽과 오른쪽이 없는 언어</h4></a>
+<a class="card"><div class="ph"><img src="assets/t-mont.jpg" alt="몽테뉴 초상" loading="lazy"></div><div class="row mono"><span>화 · 철학</span><span class="k">02</span></div><h4>몽테뉴와 '에세이'라는 말</h4></a>
+<a class="card"><div class="ph"><img src="assets/t-alex.jpg" alt="알렉산드리아 도서관 상상도" loading="lazy"></div><div class="row mono"><span>수 · 역사</span><span class="k">03</span></div><h4>알렉산드리아 도서관이 사라진 방식</h4></a>
+<a class="card"><div class="ph"><img src="assets/t-alad.jpg" alt="알라딘 삽화" loading="lazy"></div><div class="row mono"><span>목 · 문학</span><span class="k">04</span></div><h4>알라딘은 『천일야화』에 없었다</h4></a>
+<a class="card"><div class="ph"><div class="type clock">12:00<br>12:00<small>1883. 11. 18 — 정오가 두 번</small></div></div><div class="row mono"><span>금 · 사회</span><span class="k">05</span></div><h4>시간대를 만든 건 철도회사였다</h4></a>
+<a class="card"><div class="ph"><img src="assets/t-trin.jpg" alt="마사초, 성삼위일체" loading="lazy"></div><div class="row mono"><span>토 · 미술</span><span class="k">06</span></div><h4>원근법은 하나의 실험에서 시작됐다</h4></a>
+<a class="card"><div class="ph"><img src="assets/t-dok.jpg" alt="독서당계회도" loading="lazy"></div><div class="row mono"><span>일 · 한국사</span><span class="k">07</span></div><h4>세종이 신하들에게 준 독서 휴가</h4></a>
+</div></div></div></section>
+
+<section class="sec" id="how"><div class="wrap g">
+<div class="sec-label"><span class="num">03</span><span class="mono k">바깥의 원칙</span></div>
+<div class="sec-body"><div class="prin">
+<div><span class="mono k">고르지 않습니다</span><h3>관심사를 묻지 않습니다</h3><p>알고리즘은 이미 아는 것을 더 보여줍니다. 바깥은 스스로는 찾아보지 않았을 분야에서 한 편을 가져옵니다.</p></div>
+<div><span class="mono k">두 번 확인합니다</span><h3>출처 두 곳, 흔한 것은 제외</h3><p>모든 글은 믿을 만한 출처 두 곳에서 확인한 뒤에 보냅니다. 뻔한 상식이나 어디서나 보는 뉴스는 보내지 않습니다.</p></div>
+<div><span class="mono k">3분이면 끝납니다</span><h3>피드도 광고도 없습니다</h3><p>하루 한 편, 다 읽으면 그걸로 끝입니다. 오래 붙잡아 두려는 장치는 넣지 않습니다.</p></div>
+</div></div></div></section>
+
+<section class="close-band on-dark" id="join"><div class="wrap g">
+<h2>더 중요한 것은<br>바깥에 있습니다.</h2>
+<div class="r"><form class="form signup"><input type="email" name="email" placeholder="이메일 주소" required aria-label="이메일 주소" autocomplete="email"><button type="submit">첫 독자 신청</button></form><p class="done serif" hidden>신청해주셔서 고맙습니다. 첫 편이 준비되면 이 주소로 보내드리겠습니다.</p><span class="mono">첫 독자 300명 · 광고 없음 · 언제든 해지</span></div>
+</div></section>
+<footer class="ft"><div class="wrap g"><span class="l mono">바깥 · 2026</span><span class="r mono">이미지: 퍼블릭 도메인 / 공공누리 제1유형 · 이메일은 글 발송에만 사용합니다</span></div></footer>
+<script>(function(){
+var h=window.BK_HERO,q=new URLSearchParams(location.search);
+var props={app:'bakkat',variant:h,copy:'outside-v1'};if(q.has('qa'))props.qa=true;
+try{posthog.register(props);posthog.capture('$pageview');}catch(e){}
+/* A2 영상: 선택된 경우에만 로드 */
+if(h==='a2'){var v=document.querySelector('.h2 video');if(v){var s=document.createElement('source');s.src='assets/hero-paper.mp4';s.type='video/mp4';v.appendChild(s);v.load();v.play&&v.play().catch(function(){});
+var C=[[0,'플라마리옹 판화, 1888','하늘의 끝, 그 바깥을 들여다보는 사람'],[4.3,'알렉산드리아 도서관 상상도, 19세기','수 · 역사'],[7.1,'몽테뉴 초상, 1578년경','화 · 철학'],[9.9,'마사초, 성삼위일체, 1425–28','토 · 미술'],[12.7,'독서당계회도, 조선 16세기','일 · 한국사'],[15.5,'알라딘 삽화','목 · 문학']],a=document.getElementById('capA'),b=document.getElementById('capB'),p=document.getElementById('prog'),cur=-1;(function tick(){var t=v.currentTime,i=0;for(var k=0;k<C.length;k++)if(t>=C[k][0])i=k;if(i!==cur){cur=i;a.textContent=C[i][1];b.textContent=C[i][2];}if(p&&v.duration)p.style.width=(t/v.duration*100)+'%';requestAnimationFrame(tick)})();}}
+/* A3 스크롤 줌 */
+if(h==='a3'){var S=document.getElementById('h3'),art=document.getElementById('art'),l2=document.getElementById('l2'),box=document.getElementById('box'),hint=document.getElementById('hint');
+function f(){var r=S.getBoundingClientRect(),max=S.offsetHeight-innerHeight,p=Math.min(Math.max(-r.top/max,0),1);art.style.transform='scale('+(3.2-2.2*Math.min(p/0.7,1)).toFixed(3)+')';var q=Math.min(Math.max((p-0.2)/0.3,0),1);l2.style.opacity=q;l2.style.transform='translateY('+((1-q)*30)+'px)';var w=Math.min(Math.max((p-0.45)/0.25,0),1);box.style.opacity=w;box.style.transform='translateY('+((1-w)*24)+'px)';box.style.pointerEvents=w>.5?'auto':'none';hint.style.opacity=1-Math.min(p*5,1)}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();}
+/* 신청 */
+function done(){document.querySelectorAll('.signup').forEach(function(f){f.hidden=true;f.style.display='none';var d=f.nextElementSibling;if(d&&d.classList.contains('done'))d.hidden=false;});document.querySelectorAll('.form-note').forEach(function(n){n.style.display='none'})}
+if(localStorage.getItem('bk_signed'))done();
+document.querySelectorAll('.signup').forEach(function(f,i){f.addEventListener('submit',function(ev){ev.preventDefault();var em=f.email.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return;f.querySelector('button').disabled=true;
+try{posthog.identify(em,{email:em,bakkat_variant:h,bakkat_signup_at:new Date().toISOString()});posthog.capture('waitlist_signup',{form:(f.closest('section')||{}).className||'',email:em});}catch(e){}
+localStorage.setItem('bk_signed','1');done();});});
+})();</script></body></html>

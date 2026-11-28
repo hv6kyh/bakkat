@@ -94,7 +94,7 @@ A1_HERO = """<section class="h1 on-dark">
 <div class="cap mono"><span id="capA"></span><span id="capB" style="opacity:.6"></span></div>
 <div class="in"><div class="wrap g">
 <h1>더 중요한 것은<br>바깥에 있습니다.</h1>
-<div class="side"><p>알고리즘은 이미 아는 것만 더 보여줍니다. 바깥은 매일 아침 한 편, 당신이 고르지 않았을 인문·교양을 보냅니다.</p>""" + FORM + """<span class="mono" style="color:rgba(251,250,246,.6)">첫 독자 300명 · 광고 없음</span></div>
+<div class="side"><p>당신의 알고리즘은 이미 아는 것만 더 보여줍니다. 바깥은 매일 아침, 스스로는 고르지 않았을 인문·교양 한 편을 보냅니다.</p>""" + FORM + """<span class="mono" style="color:rgba(251,250,246,.6)">첫 독자 300명 · 광고 없음</span></div>
 </div></div></section>
 """
 
@@ -119,7 +119,7 @@ A2_HERO = """<section class="h2"><div class="wrap g">
 <div class="copy">
 <div class="eyebrow mono"><span>No. 001</span><span class="k">하루 한 편, 관심사 바깥의 교양</span></div>
 <div><h1>더 중요한 것은<br><em>바깥</em>에<br>있습니다.</h1>
-<p class="dek">알고리즘은 이미 아는 것만 더 보여줍니다. 바깥은 매일 아침 한 편, 당신이 고르지 않았을 인문·교양을 보냅니다.</p>
+<p class="dek">당신의 알고리즘은 이미 아는 것만 더 보여줍니다. 바깥은 매일 아침, 스스로는 고르지 않았을 인문·교양 한 편을 보냅니다.</p>
 """ + FORM + """<p class="mono k form-note">첫 독자 300명 · 광고 없음 · 언제든 해지</p></div>
 </div>
 <div class="media"><div class="frame"><video autoplay muted loop playsinline poster="../img/hero-paper.jpg"><source src="../img/hero-paper.mp4" type="video/mp4"></video></div>
@@ -149,7 +149,7 @@ A3_HERO = """<section class="h3" id="h3"><div class="stick">
 <div class="art" id="art"></div><div class="veil"></div>
 <div class="in"><div class="wrap g"><div class="col">
 <h1><span id="l1">더 중요한 것은</span><span id="l2">바깥에 있습니다.</span></h1>
-<div class="box" id="box"><p>알고리즘은 이미 아는 것만 더 보여줍니다. 바깥은 매일 아침 한 편, 당신이 고르지 않았을 인문·교양을 보냅니다.</p>""" + FORM + """<span class="mono k">첫 독자 300명 · 광고 없음</span></div>
+<div class="box" id="box"><p>당신의 알고리즘은 이미 아는 것만 더 보여줍니다. 바깥은 매일 아침, 스스로는 고르지 않았을 인문·교양 한 편을 보냅니다.</p>""" + FORM + """<span class="mono k">첫 독자 300명 · 광고 없음</span></div>
 </div></div></div>
 <span class="cap mono k">플라마리옹 판화, 1888 — 하늘의 끝, 그 바깥</span>
 <span class="hint mono k" id="hint">아래로 스크롤</span>
@@ -173,7 +173,8 @@ def page(fname, title, css, hero, hdr_cls="", js="", facts=True):
     html += LOWER + js + "</body></html>"
     open(os.path.join(HERE, fname), "w").write(html)
 
-page("a1-film.html", "시안 A1 · 풀블리드 영상", A1_CSS, A1_HERO, hdr_cls="dark", js=CAP_JS)
-page("a2-frame.html", "시안 A2 · 분할 그리드", A2_CSS, A2_HERO, js=CAP_JS)
-page("a3-zoom.html", "시안 A3 · 스크롤 줌", A3_CSS, A3_HERO, js=A3_JS)
-print("built")
+if __name__=="__main__":
+  page("a1-film.html", "시안 A1 · 풀블리드 영상", A1_CSS, A1_HERO, hdr_cls="dark", js=CAP_JS)
+  page("a2-frame.html", "시안 A2 · 분할 그리드", A2_CSS, A2_HERO, js=CAP_JS)
+  page("a3-zoom.html", "시안 A3 · 스크롤 줌", A3_CSS, A3_HERO, js=A3_JS)
+  print("built")
