@@ -47,10 +47,10 @@ try{posthog.identify(em,{email:em,bakkat_variant:h,bakkat_signup_at:new Date().t
 localStorage.setItem('bk_signed','1');done();});});
 })();</script>"""
 
-head = B.HEAD.format(title="더 중요한 것은 바깥에 있습니다", css=B.A2_CSS + B.A3_CSS)
-head = head.replace('<link href="base.css?v=3" rel="stylesheet">', '<link href="assets/base.css?v=4" rel="stylesheet">')
+head = B.HEAD.format(title="바깥, 더 중요한 것은 바깥에 있습니다", css=B.A2_CSS + B.A3_CSS)
+head = head.replace('<link href="base.css?v=3" rel="stylesheet">', '<link href="assets/base.css?v=5" rel="stylesheet">')
 meta = """<meta name="description" content="당신의 알고리즘은 이미 아는 것만 보여줍니다. 바깥은 매일 아침, 스스로는 고르지 않았을 인문·교양 한 편을 보냅니다.">
-<meta property="og:title" content="바깥 — 더 중요한 것은 바깥에 있습니다"><meta property="og:description" content="매일 아침, 관심사 바깥의 인문·교양 한 편. 첫 독자 300명 모집 중."><meta property="og:type" content="website"><meta property="og:image" content="https://hv6kyh.github.io/bakkat/assets/flammarion.jpg">
+<meta property="og:title" content="더 중요한 것은 바깥에 있습니다"><meta property="og:description" content="매일 아침, 관심사 바깥의 인문·교양 한 편. 첫 독자 300명 모집 중."><meta property="og:type" content="website"><meta property="og:image" content="https://hv6kyh.github.io/bakkat/assets/flammarion.jpg">
 """
 head = head.replace("<title>", meta + "<title>", 1).replace("바깥 — 더 중요한", "바깥 — 더 중요한")
 head = head.replace("</head>", POSTHOG + PICK + "</head>")

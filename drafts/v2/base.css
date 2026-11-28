@@ -1,4 +1,4 @@
-/* 바깥 v2 공통 디자인 시스템 — 12컬럼 그리드 */
+/* 바깥 v2 공통 디자인 시스템, 12컬럼 그리드 */
 :root{
   --paper:#fbfaf6; --paper-2:#f2efe7; --ink:#141412; --ink-2:#2b2a26; --mute:#6f6c64; --hair:#dcd8ce; --red:#c8361d;
   --serif:'Hahmlet',serif; --sans:'Pretendard Variable',Pretendard,system-ui,sans-serif; --mono:'IBM Plex Mono','Pretendard Variable',Pretendard,monospace;
