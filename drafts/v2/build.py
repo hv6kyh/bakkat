@@ -143,7 +143,7 @@ A3_CSS = """
 .h3 .box p{font-family:var(--serif);font-weight:300;font-size:18px;line-height:1.75;color:var(--ink-2)}
 .h3 .cap{position:absolute;z-index:2;left:var(--margin);bottom:24px;background:var(--paper);padding:4px 8px}
 .h3 .hint{position:absolute;z-index:2;right:var(--margin);bottom:24px}
-@media (max-width:900px){.h3 .art{inset:0 0 36% 0;background-position:16% 72%}.h3 .veil{background:linear-gradient(0deg,rgba(251,250,246,.97) 0%,rgba(251,250,246,.92) 45%,rgba(251,250,246,0) 72%)}.h3 .in{align-items:flex-end;padding-bottom:var(--s5)}.h3 .col{grid-column:1/5;gap:var(--s3)}.h3 h1{font-size:clamp(40px,11.5vw,60px)}.h3 .box p{font-size:16px}.h3 .cap{display:none}}
+@media (max-width:900px){.h3 .art{inset:0 0 44% 0;background-position:8% 88%;transform-origin:22% 80%}.h3 .veil{background:linear-gradient(0deg,rgba(251,250,246,1) 0%,rgba(251,250,246,1) 44%,rgba(251,250,246,0) 52%)}.h3 .in{align-items:flex-end;padding-bottom:var(--s5)}.h3 .col{grid-column:1/5;gap:var(--s3)}.h3 h1{font-size:clamp(40px,11.5vw,60px)}.h3 .box p{font-size:16px}.h3 .cap{display:none}}
 """
 A3_HERO = """<section class="h3" id="h3"><div class="stick">
 <div class="art" id="art"></div><div class="veil"></div>
